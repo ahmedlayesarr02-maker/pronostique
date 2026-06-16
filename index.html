@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pronostic — Sénégal vs France</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #00853F;
+      --yellow: #FDEF42;
+      --red: #E31E24;
+      --dark: #0a0a0a;
+      --card: #141414;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--dark);
+      color: #f0f0f0;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem 1rem;
+      background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(0,133,63,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 100%, rgba(227,30,36,0.1) 0%, transparent 60%);
+    }
+    header { text-align: center; }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, var(--green), var(--yellow), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .scoreboard {
+      background: var(--card);
+      border: 1px solid #222;
+      border-radius: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 2.5rem;
+      gap: 2rem;
+      width: 100%;
+      max-width: 500px;
+    }
+    .team { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+    .flag { font-size: 3rem; }
+    .team-name { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; }
+    .score {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 5.5rem);
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+    .senegal .score { color: var(--green); }
+    .france .score { color: #4169E1; }
+    @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.5)} 100%{transform:scale(1)} }
+    .score.pop { animation: pop 0.35s ease; }
+    .vs-block { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .vs { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: #444; letter-spacing: 0.2em; }
+    .status { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #666; text-align: center; max-width: 70px; }
+    .actions { display: flex; gap: 1rem; }
+    button {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border: none;
+      border-radius: 3rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    button:hover { transform: translateY(-2px); }
+    button:active { transform: translateY(0); }
+    #btn-pronostic {
+      background: linear-gradient(135deg, var(--green), #00a84f);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0,133,63,0.4);
+    }
+    #btn-pronostic:hover { box-shadow: 0 6px 28px rgba(0,133,63,0.6); }
+    #btn-pronostic:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    #btn-reset {
+      background: transparent;
+      border: 1px solid #333;
+      color: #888;
+    }
+    #btn-reset:hover { border-color: #555; color: #f0f0f0; }
+    .banner {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      letter-spacing: 0.1em;
+      color: var(--yellow);
+      min-height: 2rem;
+      text-align: center;
+    }
+    footer { font-size: 0.7rem; color: #444; letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">🏆 Coupe du Monde</p>
+    <h1>Le Match du Siècle</h1>
+  </header>
+
+  <div class="scoreboard">
+    <div class="team senegal">
+      <div class="flag">🇸🇳</div>
+      <div class="team-name">Sénégal</div>
+      <div class="score" id="score-sen">0</div>
+    </div>
+    <div class="vs-block">
+      <span class="vs">VS</span>
+      <div class="status" id="status">Prêt à jouer</div>
+    </div>
+    <div class="team france">
+      <div class="flag">🇫🇷</div>
+      <div class="team-name">France</div>
+      <div class="score" id="score-fra">0</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="btn-pronostic" onclick="lancerPronostic()">⚽ Pronostic</button>
+    <button id="btn-reset" onclick="reset()">Rejouer</button>
+  </div>
+
+  <div class="banner" id="banner"></div>
+
+  <footer>🦁 Lions de la Teranga — Jamais vaincus</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
